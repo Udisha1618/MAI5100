@@ -1,7 +1,7 @@
 # HW1 Written Answers
 
-**Name:**
-**Student ID:**
+**Name: Udisha Richards**
+**Student ID: 1013469**
 
 ---
 
@@ -73,4 +73,18 @@ Final colouring:
 
 | Tool | What I asked | How I used the answer |
 |---|---|---|
-| | | |
+| Claude | What `isConsistentWith` should check, then a simpler explanation when I didn't follow. | Claude gave me the loop skeleton and a map-colouring (crayon) analogy. I answered the analogy by hand, typed the function into `csp.py` myself, and tested it. I can explain that it only checks assigned neighbours and returns False on the first clash. |
+
+| Claude | How to adapt `isConsistentWith` to count clashes for `nConflicts`. | Claude gave hints and a fill-in-the-blank template after my first attempt, and corrected a missing `count = 0`, a stray `return False`, a typo, and where `count = count + 1` goes. I wrote the final version myself and tested it. | 
+
+| Claude | How to write `forwardChecking`: what it should do after assigning a variable, how to record removed values so they can be undone and how to handle a dead end. | Claude explained it with the map-colouring example and gave me a skeleton with blanks. I answered the "what's left on Mahaica-Berbice's list" question by hand, filled in the blanks, and fixed the wiggly lines (using `var` and `value`, and `csp` instead of `self`). Claude gave me the dead-end code that restores removed values and returns `None`. I tested it on the Guyana map and can explain each step. |
+
+| Claude | How to write `mrv`: how to pick the next variable and break ties. | Claude gave me a skeleton with blanks and the `(len(domains[v]), -count)` trick. I filled the blanks, Claude corrected `B not assignment` to `B not in assignment` and the undefined name to `count`, and I tested it on the Guyana map. |
+
+| Claude | How to write `lcv`: how to order values so the least constraining one comes first. | Claude gave me a skeleton with three blanks and the `sorted(key=...)` idea. I filled in the blanks (Claude fixed an indentation bug that made it return `None`, and tested it on the Guyana map. |
+
+| Claude | How to write `backtrackingSearch` and what has to be undone when a value fails. | Claude explained the idea step by step and gave me an outline and a skeleton with blanks. I filled the blanks, read through the undo steps, and tested it with the q6 autograder. |
+
+
+
+
