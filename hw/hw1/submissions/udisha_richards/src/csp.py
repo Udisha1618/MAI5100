@@ -234,8 +234,17 @@ def revise(csp, domains, Xi, Xj):
     domains[Xj] satisfies the constraint between Xi=x and Xj=y.
     Return True if anything was removed.
     """
-    "*** YOUR CODE HERE ***"
-    raise NotImplementedError
+    removed = False
+    for x in list(domains[Xi]):
+        found = False
+        for y in domains[Xj]:
+            if csp.consistent(Xi, x, Xj, y):
+                found = True
+                break
+        if not found:
+            domains[Xi].remove(x)
+            removed = True
+    return removed
 
 
 def ac3(csp, domains=None, queue=None):
