@@ -201,8 +201,27 @@ def backtrackingSearch(csp, selectVariable=firstUnassignedVariable,
     assign a variable, call csp.countAssign(). When you backtrack, undo both
     the assignment and any domain removals made by inference.
     """
-    "*** YOUR CODE HERE ***"
-    raise NotImplementedError
+    domains = {v: list(csp.domains[v]) for v in csp.variables}
+    assignment = {}
+    def search():
+        if len(assignment) == len(csp.variables):
+            return dict(assignment)
+        var = selectVariable(csp, assignment, domains)
+        for value in orderValues(csp, var, assignment, domains):
+            if csp.isConsistentWith(var, value, assignment):
+                assignment[var] = value
+                csp.countAssign()
+                removed = inference(csp, var, value, assignment, domains)
+                if removed is not None:
+                    result = search()
+                    if result is not None:
+                        return result
+                    for (X, x) in removed:
+                        domains[X].append(x)
+                del assignment[var]
+        return None
+
+    return search()
 
 
 # ---------------------------------------------------------------------------
