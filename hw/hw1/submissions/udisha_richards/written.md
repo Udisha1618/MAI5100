@@ -73,7 +73,7 @@ Final colouring:
 
 | Tool | What I asked | How I used the answer |
 |---|---|---|
-| Claude | What `isConsistentWith` should check, then a simpler explanation when I didn't follow. | Claude gave me the loop skeleton and a map-colouring (crayon) analogy. I answered the analogy by hand, typed the function into `csp.py` myself, and tested it. I can explain that it only checks assigned neighbours and returns False on the first clash. |
+| Claude | What `isConsistentWith` should check, then a simpler explanation when I didn't follow. | Claude gave me the loop skeleton and a map-colouring (crayon) analogy. I answered the analogy by hand, typed the function into `csp.py` myself and tested it. I can explain that it only checks assigned neighbours and returns False on the first clash. |
 
 | Claude | How to adapt `isConsistentWith` to count clashes for `nConflicts`. | Claude gave hints and a fill-in-the-blank template after my first attempt, and corrected a missing `count = 0`, a stray `return False`, a typo, and where `count = count + 1` goes. I wrote the final version myself and tested it. | 
 
@@ -84,6 +84,12 @@ Final colouring:
 | Claude | How to write `lcv`: how to order values so the least constraining one comes first. | Claude gave me a skeleton with three blanks and the `sorted(key=...)` idea. I filled in the blanks (Claude fixed an indentation bug that made it return `None`, and tested it on the Guyana map. |
 
 | Claude | How to write `backtrackingSearch` and what has to be undone when a value fails. | Claude explained the idea step by step and gave me an outline and a skeleton with blanks. I filled the blanks, read through the undo steps, and tested it with the q6 autograder. |
+
+| Claude | How to write `revise` for arc consistency. | Claude explained it with the map example and gave me a skeleton with blanks. I filled them in, Claude corrected my explanation of `found`/`break` (found means a matching value exists), and I tested it on the Guyana map. |
+
+| Claude | How AC-3 works and how to write `ac3`: which pairs go back on the queue after a removal. | Claude explained it with the map example. I then write the code and  Claude corrected `== []` to `== 0` and `!= Xi` to `!= Xj`, and I tested it on the Guyana map. |
+
+| Claude | How `mac` maintains arc consistency and how to undo its removals. | Claude explained it and gave me a skeleton with four blanks. I filled them in, Claude corrected `saved` to `saved[v]` and the empty slot in the pair, and I tested it with the q7 autograder. |
 
 
 
