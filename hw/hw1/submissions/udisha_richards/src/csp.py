@@ -255,8 +255,19 @@ def ac3(csp, domains=None, queue=None):
     """
     if domains is None:
         domains = csp.domains
-    "*** YOUR CODE HERE ***"
-    raise NotImplementedError
+    if queue is None:
+        queue = [(Xi, Xj) for Xi in csp.variables for Xj in csp.neighbors[Xi]]
+    else:
+        queue = list(queue)
+    while queue:
+        (Xi, Xj) = queue.pop(0)
+        if revise(csp, domains, Xi, Xj):
+            if len(domains[Xi]) == 0:
+                return False
+            for W in csp.neighbors[Xi]:
+                if W != Xj:
+                    queue.append((W, Xi))
+    return True    
 
 
 def mac(csp, var, value, assignment, domains):
@@ -272,8 +283,19 @@ def mac(csp, var, value, assignment, domains):
     returning None, so `domains` is exactly as it was before the call.
     (forwardChecking follows the same contract.)
     """
-    "*** YOUR CODE HERE ***"
-    raise NotImplementedError
+    saved = {v: list(domains[v]) for v in csp.variables}
+    domains[var] = [value]
+    queue = [(B, var) for B in csp.neighbors[var] if B not in assignment]
+    if not ac3(csp, domains, queue):
+        for v in csp.variables:
+            domains[v] = saved[v]
+        return None
+    removed = []
+    for v in csp.variables:
+        for x in saved[v]:
+            if x not in domains[v]:
+                removed.append((v, x))
+    return removed    
 
 
 # ---------------------------------------------------------------------------
