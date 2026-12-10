@@ -91,6 +91,12 @@ Final colouring:
 
 | Claude | How `mac` maintains arc consistency and how to undo its removals. | Claude explained it and gave me a skeleton with four blanks. I filled them in, Claude corrected `saved` to `saved[v]` and the empty slot in the pair, and I tested it with the q7 autograder. |
 
+| Claude | How min-conflicts works and how to write `minConflicts`. | Claude explained it with the map example and gave me a skeleton with three blanks. I filled them in, Claude corrected `=` to `==` and `rng.choice(best)` to `rng.choice(ties)`, and I tested it with the q8 autograder. |
+
+| Claude | How to model UG exam timetabling as a CSP: variables, values, neighbours, unary vs binary constraints. | Claude explained the modelling and gave me a skeleton with blank spaces to fill out. I filled them in and Claude corrected `B in A` to `B in data.clashes[A]`, and I tested it. |
+| Claude | Why `MRV + forward checking` used 16,343 assignments on `ug_small` (limit 1000). | Claude's first two guesses (restoring domain order) did not help. Claude then suggested an experiment reordering the domain values, I ran it, and found rooms-outer ordering gave 64 assignments. I changed `buildCSP` to order by room size. |
+
+
 
 
 
