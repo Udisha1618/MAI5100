@@ -103,7 +103,6 @@ def buildCSP(data):
             return True
         if a[1] == b[1]: #H2 - same room, same slot
             return False
-        #H1 - check BOTH directions
         if B in data.clashes[A]: #H1
             return False
         if data.courses[A]["lecturer"] == data.courses[B]["lecturer"]: #H5
