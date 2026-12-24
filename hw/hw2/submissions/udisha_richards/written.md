@@ -1,7 +1,7 @@
 # HW2 Written Answers
 
-**Name:**
-**Student ID:**
+**Name:Udisha Richards**
+**Student ID: 1013469**
 **Late days used on this homework:**
 
 ---
@@ -110,4 +110,4 @@ Explanation:
 
 | Tool | What I asked | How I used the answer |
 |---|---|---|
-| | | |
+| Claude | Help understanding and coding Q1 (Value Iteration), with explanations | Received complete codes with blanks to fill for all three functions which I filled and used the explanations and a practice calculation to understand how it works. | 
