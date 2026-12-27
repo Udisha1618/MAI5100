@@ -112,3 +112,7 @@ Explanation:
 |---|---|---|
 | Claude | Help understanding and coding Q1 (Value Iteration), with explanations | Received codes with blanks to fill for all three functions which I filled and used the explanations and a practice calculation to understand how it works. | 
 
+| Claude | Help with Q2 (Policies): what discount, noise and living reward do | Chose and tested values for the five behaviours with explanations and hints, then filled in `analysis.py` and ran the autograder. |
+
+
+
