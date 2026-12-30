@@ -114,5 +114,8 @@ Explanation:
 
 | Claude | Help with Q2 (Policies): what discount, noise and living reward do | Chose and tested values for the five behaviours with explanations and hints, then filled in `analysis.py` and ran the autograder. |
 
+| Claude | Help with Q3 (Q-Learning) using fill-in-the-blanks | Answered blanks for the four functions, with hints and corrections where I was wrong, then added the code and passed the autograder (5/5). |
+
+
 
 
