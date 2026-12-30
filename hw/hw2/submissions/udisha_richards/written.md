@@ -22,28 +22,63 @@ Paste the "Provisional grades" block from `python autograder.py --no-graphics`:
 Output of `python edwc.py`:
 
 ```
+Value iteration (discount 0.90, 200 iterations): policy (value)
+level | dry            | wet           
+    5 | relief (-9.7)  | relief (-15.0)
+    4 | relief (-6.8)  | relief (-10.6)
+    3 | sluice (-3.3)  | sluice (-8.1) 
+    2 | hold (-0.9)    | sluice (-4.5) 
+    1 | hold (-0.5)    | hold (-2.4)   
+    0 | hold (-5.1)    | hold (-2.7) 
+
 ```
 
 Explanation for the operators:
+Overall, the more water in the conservancy, the more the operator should release. In both seasons, hold at levels 0 and 1, use the sluices at level 3 and open the relief channels at levels 4 and 5. The only difference is level 2, where you hold in the dry season but use the sluices in the wet season.
+
+At level 2 in the wet season, the operator should use the sluices because more water is likely to arrive from rain and releasing some now makes room for it and lowers the risk of the level becoming dangerously high. In the dry season inflow is less likely, so it is better to keep the water for irrigation and supply.
+
+Relief is worth its cost at levels 4 and 5 because it reduces the risk of a breach (−100), which is far worse than the −6 cost. At low levels there is little or no breach risk, so relief would cost money and leave too little water for irrigation and supply.
 
 ### B2.2 Discount
 
 | State | γ = 0.5 | γ = 0.9 | γ = 0.99 |
 |---|---|---|---|
-| | | | |
+| ('dry', 0) | hold | hold | hold |
+| ('dry', 1) | hold | hold | hold |
+| ('dry', 2) | hold | hold | hold |
+| ('dry', 3) | sluice | sluice | sluice |
+| ('dry', 4) | relief | relief | relief |
+| ('dry', 5) | relief | relief | relief |
+| ('wet', 0) | hold | hold | hold |
+| ('wet', 1) | hold | hold | hold |
+| ('wet', 2) | **hold** | sluice | sluice |
+| ('wet', 3) | sluice | sluice | **relief** |
+| ('wet', 4) | relief | relief | relief |
+| ('wet', 5) | relief | relief | relief |
 
 Explanation:
+
+Compared with γ = 0.9, only two states change action, both in the wet season. With γ = 0.5, level 2 changes from sluice to hold because the operator cares less about future danger and will not pay to release now. With γ = 0.99, level 3 changes from sluice to relief, because a future breach matters more, so it is worth paying extra to lower the level early.
+
+A discount of 0.99 best matches a government agency because it is responsible for the dam all the time, so a breach a few months from now should matter almost as much as one now.
 
 ### B2.3 Simulation
 
 | Policy | Average reward | Breach rate |
 |---|---|---|
-| value iteration | | |
-| threshold rule | | |
-| always hold | | |
-| always relief | | |
+| Value iteration | -9.13 | 0.0% |
+| Threshold rule | -11.56 | 0.0% |
+| Always hold | -98.74 | 100.0% |
+| Always relief | -189.66 | 0.0% |
 
 Explanation:
+
+Value iteration does better than the threshold rule because it considers the season. At level 2 in the wet season, it uses the sluices to make room for it to likely, while the threshold rule holds.
+
+"Always hold" breaches in every season because no water is ever released, so inflows keep raising the level until it passes the maximum.
+
+"Always relief" never breaches but scores worst. The water level drops, especially in the dry season when inflow is less likely, leaving too little water. Paying for relief every week (26 × −6 = −156) is also very costly.
 
 ### B2.4 Learning
 
@@ -116,6 +151,12 @@ Explanation:
 
 | Claude | Help with Q3 (Q-Learning) using fill-in-the-blanks | Answered blanks for the four functions, with hints and corrections where I was wrong, then added the code and passed the autograder (5/5). |
 
+| Claude | Help with Q7 (modelling the EDWC) using worked examples and fill-in-the-blanks | Filled blanks with hints and corrections; Claude supplied the function structure and some answers. Added the code and passed the autograder |
 
+| Claude | Feedback on my B2.1 explanation of the policy | Used its polished wording and suggested structure which are all based on my answers. |
+
+| Claude | Help with B2.2 (discount): comparing outputs and explaining the changes | Identified the changes and gave my reason |
+
+| Claude | Help with B2.3 (simulation): comparing the four policies | Gave my reasons with guiding questions and used Claude's polished paragraphs. |
 
 
