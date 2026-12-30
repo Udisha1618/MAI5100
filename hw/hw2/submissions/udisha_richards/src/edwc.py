@@ -85,12 +85,33 @@ class EDWCMDP(mdp.MarkovDecisionProcess):
         should appear only once, and the probabilities should sum to 1.
         Leave out next states with probability 0.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        if self.isTerminal(state):
+            return []                                    # nothing happens after a breach
+        season, level = state
+        probs = util.Counter()
+
+        for released, pRelease in self.params['drain'][action].items():
+            afterRelease = max(0, level - released)      # 1. release
+
+            for inflow, pInflow in self.params['inflow'][season].items():
+                newLevel = afterRelease + inflow         # 2. inflow
+                p = pRelease * pInflow
+
+                if newLevel > self.maxLevel:             # 3. breach or carry on
+                    probs[BREACH] += p
+                else:
+                    switch = self.params['switchProb']
+                    probs[(season, newLevel)] += p * (1 - switch)
+                    probs[(self.otherSeason(season), newLevel)] += p * switch
+
+        return [(s, pr) for s, pr in probs.items() if pr > 0]
 
     def getReward(self, state, action, nextState):
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        cost = self.params['actionReward'][action]
+        if nextState == BREACH:
+            return cost + self.params['breachReward']
+        season, level = nextState
+        return cost + self.params['levelReward'][level]
 
 
 class EDWCEnvironment:
