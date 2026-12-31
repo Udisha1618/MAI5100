@@ -94,8 +94,12 @@ class QLearningAgent(ReinforcementAgent):
         # Pick Action
         legalActions = self.getLegalActions(state)
         action = None
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        if not legalActions:
+            return action                                     # None: no moves
+        if util.flipCoin(self.epsilon):
+            action = random.choice(legalActions)              # explore
+        else:
+            action = self.computeActionFromQValues(state)     # exploit
 
         return action
 
