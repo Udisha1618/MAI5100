@@ -84,13 +84,21 @@ Value iteration does better than the threshold rule because it considers the sea
 
 | Episodes | States agreeing with value iteration | Average reward | Breach rate |
 |---|---|---|---|
-| 200 | | | |
-| 2,000 | | | |
-| 20,000 | | | |
+| 200 | 11 of 12 | -8.70 | 0.0% |
+| 2,000 | 11 of 12 | -11.56 | 0.0% |
+| 20,000 | 11 of 12 | -8.70 | 0.0% |
 
 Explanation:
+Q-learning chose relief instead of sluice at ('wet', 3) after 200 and 20,000 episodes and hold instead of sluice at ('wet', 2) after 2,000 episodes.
+
+The mistakes are at wet levels 2 and 3 where the policy changes how much water it releases. I expect the two best actions there have similar values, so small errors in the estimates can swap which looks better. A score of -8.70 does not mean Q-learning is better than value iteration because the simulation measures undiscounted reward over 26 weeks, while value iteration maximises discounted reward.
+
+Real operators cannot let the dam breach in order to learn. Model-free Q-learning learns from experience which includes bad outcomes as well, so it is risky to train on the real dam. It is safer to use value iteration on a model or to train Q-learning in a simulation first. This depends on the model being accurate.
 
 ### B2.5 Model critique
+The model leaves out two things: the capacity of the Mahaica River (including the effect of tides) and water demand from farms.
+
+To include river capacity, I would change the state to (season, level, river), where river is 'high' (a week of spring tides, with less room for relief water) or 'low'. For the transitions, the river condition would stay the same next week with probability 0.5 and change with probability 0.5 (made-up values), independently of the season and water level. For the rewards, using relief when river is 'high' would get an extra penalty of -10, because it is more likely to flood farms and villages downstream. All other rewards would stay the same.
 
 ---
 
@@ -158,5 +166,11 @@ Explanation:
 | Claude | Help with B2.2 (discount): comparing outputs and explaining the changes | Identified the changes and gave my reason |
 
 | Claude | Help with B2.3 (simulation): comparing the four policies | Gave my reasons with guiding questions and used Claude's polished paragraphs. |
+
+| Claude | Help understanding and coding Q4 (epsilon-greedy) with explanations | Recieved code with fill in the blanks which i filled and then it passed the autograder (2/2). |
+
+| Claude | Help with B2.4 (learning): interpreting the Q-learning runs | Claude summarised my outputs and corrected my explanations, added minor details |
+
+| Claude | Help with B2.5 (model critique) | Chose the two things that were left out and answered guiding questions. Claude suggested refinements and example values and made corrections to the critique that I wrote. |
 
 
